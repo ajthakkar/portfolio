@@ -126,7 +126,7 @@ export default function Puzzle() {
       <div ref={boxRef} className="w-full">
         <div
           onAnimationEnd={() => setShaking(false)}
-          className={`overflow-hidden border border-ink/15 shadow-sm ${shaking ? "animate-shake" : ""}`}
+          className={`overflow-hidden rounded-box border border-ink/15 shadow-sm ${shaking ? "animate-shake" : ""}`}
         >
           <Chessboard
             id="puzzle"
@@ -155,7 +155,7 @@ export default function Puzzle() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-ctl border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
           >
             <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
             Reset

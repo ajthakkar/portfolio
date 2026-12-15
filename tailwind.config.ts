@@ -24,6 +24,10 @@ const config: Config = {
         sans: ["var(--font-sans)", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
+      borderRadius: {
+        ctl: "var(--radius-sm)",
+        box: "var(--radius)",
+      },
       keyframes: {
         "pop-in": {
           from: { opacity: "0", transform: "translateY(-6px) scale(0.98)" },

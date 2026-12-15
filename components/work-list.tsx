@@ -2,6 +2,7 @@
 
 import { ArrowRight, X } from "lucide-react";
 import { cases, skillName, type Case } from "@/lib/content";
+import { Reveal } from "./reveal";
 import { selectSkill, useSelectedSkill } from "./skill-select";
 import { TransitionLink } from "./transition-link";
 import { Card, Chip } from "./ui";
@@ -10,42 +11,44 @@ function FeaturedCard({ c, index, selected }: { c: Case; index: number; selected
   const match = !selected || c.rewards.includes(selected);
   return (
     <li className={`transition-opacity duration-300 ${match ? "" : "opacity-30"}`}>
-      <TransitionLink href={`/projects/${c.slug}/`} className="group block">
-        <Card
-          active={Boolean(selected && match)}
-          className="grid grid-cols-[1fr_auto] items-start gap-4 p-5 sm:grid-cols-[56px_1fr_auto] sm:gap-6 sm:p-6"
-        >
-          <span aria-hidden="true" className="card-index hidden pt-1 font-mono text-sm text-faint sm:block">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <span className="min-w-0 space-y-2">
-            <span className="label block text-muted">
-              {c.area} · {c.period}
+      <Reveal>
+        <TransitionLink href={`/projects/${c.slug}/`} className="group block">
+          <Card
+            active={Boolean(selected && match)}
+            className="grid grid-cols-[1fr_auto] items-start gap-4 p-5 sm:grid-cols-[56px_1fr_auto] sm:gap-6 sm:p-6"
+          >
+            <span aria-hidden="true" className="card-index hidden pt-1 font-mono text-sm text-faint sm:block">
+              {String(index + 1).padStart(2, "0")}
             </span>
-            <span
-              className="card-title vt-name block w-fit font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.75rem]"
-              style={{ "--vt-name": `title-${c.slug}` } as React.CSSProperties}
-            >
-              {c.title}
-            </span>
-            <span className="block max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">{c.dek}</span>
-            <span className="card-result block pt-0.5 font-mono text-xs text-accent">{c.result}</span>
-            {c.rewards.length > 0 && (
-              <span className="flex flex-wrap gap-1.5 pt-1">
-                {c.rewards.map((r) => (
-                  <Chip key={r} active={r === selected}>
-                    {skillName(r)}
-                  </Chip>
-                ))}
+            <span className="min-w-0 space-y-2">
+              <span className="label block text-muted">
+                {c.area} · {c.period}
               </span>
-            )}
-          </span>
-          <ArrowRight
-            aria-hidden="true"
-            className="mt-1 h-4 w-4 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink"
-          />
-        </Card>
-      </TransitionLink>
+              <span
+                className="card-title vt-name block w-fit font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.75rem]"
+                style={{ "--vt-name": `title-${c.slug}` } as React.CSSProperties}
+              >
+                {c.title}
+              </span>
+              <span className="block max-w-3xl text-sm leading-relaxed text-muted sm:text-[15px]">{c.dek}</span>
+              <span className="card-result block pt-0.5 font-mono text-xs text-accent">{c.result}</span>
+              {c.rewards.length > 0 && (
+                <span className="flex flex-wrap gap-1.5 pt-1">
+                  {c.rewards.map((r) => (
+                    <Chip key={r} active={r === selected}>
+                      {skillName(r)}
+                    </Chip>
+                  ))}
+                </span>
+              )}
+            </span>
+            <ArrowRight
+              aria-hidden="true"
+              className="mt-1 h-4 w-4 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink"
+            />
+          </Card>
+        </TransitionLink>
+      </Reveal>
     </li>
   );
 }
@@ -104,14 +107,14 @@ export function WorkList() {
       </ol>
 
       {more.length > 0 && (
-        <div className="pt-12">
+        <Reveal className="pt-12">
           <p className="label text-muted">More projects</p>
           <ol className="mt-3 divide-y divide-line border-y border-line">
             {more.map((c) => (
               <CompactRow key={c.slug} c={c} selected={selected} />
             ))}
           </ol>
-        </div>
+        </Reveal>
       )}
     </div>
   );

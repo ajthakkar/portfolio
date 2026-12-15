@@ -68,7 +68,7 @@ function Mark() {
   return (
     <span
       aria-hidden="true"
-      className="grid h-7 w-7 grid-cols-2 grid-rows-2 overflow-hidden border border-ink/20 transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)] group-hover:rotate-90"
+      className="grid h-7 w-7 grid-cols-2 grid-rows-2 overflow-hidden rounded-[7px] border border-ink/20 transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)] group-hover:rotate-90"
     >
       <span className="bg-accent" />
       <span className="bg-sq-dark" />
@@ -116,17 +116,10 @@ export function SiteFooter() {
           </a>
           <button
             type="button"
-            onClick={() => window.dispatchEvent(new Event("replay-intro"))}
-            className="cursor-pointer py-1 transition-colors hover:text-ink"
-          >
-            Replay title screen
-          </button>
-          <button
-            type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-menu"))}
             className="hidden cursor-pointer transition-colors hover:text-ink sm:inline"
           >
-            <kbd className="border border-line px-1 py-px">{isMac ? "⌘K" : "Ctrl K"}</kbd> to fast travel
+            <kbd className="rounded border border-line px-1 py-px">{isMac ? "⌘K" : "Ctrl K"}</kbd> to search
           </button>
           <span>© 2026</span>
         </div>

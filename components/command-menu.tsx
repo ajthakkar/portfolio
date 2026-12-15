@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Search } from "lucide-react";
 import { cases, profile } from "@/lib/content";
 import { roleViews } from "@/lib/roles";
@@ -18,6 +19,8 @@ export function CommandMenu() {
   const [active, setActive] = useState(0);
   const [toast, setToast] = useState("");
   const [isMac, setIsMac] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -76,19 +79,10 @@ export function CommandMenu() {
       {
         id: "theme",
         group: "Actions",
-        label: "Switch day / night",
+        label: "Switch light / dark",
         run: () => {
           close();
           setTheme(!document.documentElement.classList.contains("dark"));
-        },
-      },
-      {
-        id: "intro",
-        group: "Actions",
-        label: "Replay the title screen",
-        run: () => {
-          close();
-          window.dispatchEvent(new Event("replay-intro"));
         },
       },
       {
@@ -181,86 +175,88 @@ export function CommandMenu() {
         type="button"
         onClick={() => window.dispatchEvent(new Event("open-command-menu"))}
         aria-label="Open command menu"
-        className="flex h-8 cursor-pointer items-center gap-2 border border-line px-2.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
+        className="flex h-8 cursor-pointer items-center gap-2 rounded-ctl border border-line px-2.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
       >
         <Search aria-hidden="true" className="h-3.5 w-3.5" />
         <kbd className="hidden font-mono sm:inline">{isMac ? "⌘K" : "Ctrl K"}</kbd>
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]" onKeyDown={onKeyDown}>
-          <div className="absolute inset-0 bg-ink/20 backdrop-blur-[2px] dark:bg-black/50" onClick={close} aria-hidden="true" />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command menu"
-            className="relative w-full max-w-md animate-pop-in overflow-hidden border border-line bg-paper shadow-[6px_6px_0_0_rgb(var(--lime))]"
-          >
-            <div className="flex items-center gap-2.5 border-b border-line px-4">
-              <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Fast travel to a page, project, or action…"
-                aria-label="Search commands"
-                aria-controls="command-list"
-                aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
-                className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none"
-              />
-              <kbd className="shrink-0 rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">esc</kbd>
-            </div>
-            <ul ref={listRef} id="command-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-1.5">
-              {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-faint">No matches. Try “projects”.</li>}
-              {filtered.map((item, i) => {
-                const header = item.group !== lastGroup;
-                lastGroup = item.group;
-                return (
-                  <li key={item.id} role="presentation">
-                    {header && (
-                      <p className="label px-3 pb-1.5 pt-3 text-faint">{item.group}</p>
-                    )}
-                    <div
-                      id={`cmd-${item.id}`}
-                      role="option"
-                      aria-selected={i === active}
-                      data-index={i}
-                      onMouseMove={() => setActive(i)}
-                      onClick={() => item.run()}
-                      className={`flex cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm transition-colors ${
-                        i === active ? "bg-lime text-lime-ink" : "text-copy"
-                      }`}
-                    >
-                      <span className="truncate">
-                        <span aria-hidden="true" className={`mr-1.5 text-[10px] ${i === active ? "" : "invisible"}`}>
-                          ▸
-                        </span>
-                        {item.label}
-                      </span>
-                      <span
-                        className={`flex shrink-0 items-center gap-1 font-mono text-[11px] ${i === active ? "text-lime-ink/75" : "text-faint"}`}
-                      >
-                        {item.hint}
-                        {item.group === "Links" && <ArrowUpRight aria-hidden="true" className="h-3 w-3" />}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      )}
+      {/* Rendered on <body>: the header's blur would otherwise trap fixed elements inside it. */}
+      {mounted &&
+        createPortal(
+          <>
+            {open && (
+              <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]" onKeyDown={onKeyDown}>
+                <div className="absolute inset-0 bg-ink/20 backdrop-blur-[2px] dark:bg-black/50" onClick={close} aria-hidden="true" />
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Command menu"
+                  className="relative w-full max-w-md animate-pop-in overflow-hidden rounded-box border border-line bg-paper shadow-2xl"
+                >
+                  <div className="flex items-center gap-2.5 border-b border-line px-4">
+                    <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
+                    <input
+                      ref={inputRef}
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Go to a page, project, or action…"
+                      aria-label="Search commands"
+                      aria-controls="command-list"
+                      aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
+                      className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none"
+                    />
+                    <kbd className="shrink-0 rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">esc</kbd>
+                  </div>
+                  <ul ref={listRef} id="command-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-1.5">
+                    {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-faint">No matches. Try “projects”.</li>}
+                    {filtered.map((item, i) => {
+                      const header = item.group !== lastGroup;
+                      lastGroup = item.group;
+                      return (
+                        <li key={item.id} role="presentation">
+                          {header && (
+                            <p className="label px-3 pb-1.5 pt-3 text-faint">{item.group}</p>
+                          )}
+                          <div
+                            id={`cmd-${item.id}`}
+                            role="option"
+                            aria-selected={i === active}
+                            data-index={i}
+                            onMouseMove={() => setActive(i)}
+                            onClick={() => item.run()}
+                            className={`flex cursor-pointer items-center justify-between gap-3 rounded-ctl px-3 py-2 text-sm ${
+                              i === active ? "bg-accent/15 text-ink" : "text-copy"
+                            }`}
+                          >
+                            <span className="truncate">{item.label}</span>
+                            <span
+                              className={`flex shrink-0 items-center gap-1 font-mono text-[11px] ${i === active ? "text-copy" : "text-faint"}`}
+                            >
+                              {item.hint}
+                              {item.group === "Links" && <ArrowUpRight aria-hidden="true" className="h-3 w-3" />}
+                            </span>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            )}
 
-      <div
-        role="status"
-        aria-live="polite"
-        className={`label pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 bg-lime px-4 py-2.5 text-lime-ink transition-all duration-200 ${
-          toast ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
-      >
-        {toast}
-      </div>
+            <div
+              role="status"
+              aria-live="polite"
+              className={`label pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-ctl bg-accent px-4 py-2.5 text-accent-ink shadow-lg transition-all duration-200 ${
+                toast ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+              }`}
+            >
+              {toast}
+            </div>
+          </>,
+          document.body,
+        )}
     </>
   );
 }

@@ -166,9 +166,9 @@ export default function Home() {
               }
             />
           </Reveal>
-          <Reveal className="pt-6" index={1}>
+          <div className="pt-6">
             <WorkList />
-          </Reveal>
+          </div>
         </section>
 
         {/* Skills */}
@@ -177,7 +177,7 @@ export default function Home() {
             <SectionTitle
               kicker="Skills"
               title={<span id="skills-heading">What I can do, and where it shows</span>}
-              aside={<p className="max-w-xs text-sm text-muted sm:text-right">Pick a skill to see the projects behind it.</p>}
+              aside={<p className="max-w-xs text-sm text-muted sm:text-right">Pick a skill to see the work behind it.</p>}
             />
           </Reveal>
           <Reveal className="pt-8" index={1}>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 /* Dark is the default theme; a saved "light" choice wins. */
-const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
+const themeScript = `document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

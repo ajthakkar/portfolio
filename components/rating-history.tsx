@@ -147,7 +147,7 @@ export function RatingHistory() {
               type="button"
               aria-selected={site === s.id}
               onClick={() => pickSite(s.id)}
-              className={`cursor-pointer border px-3 py-1.5 font-display text-sm font-bold transition-colors ${
+              className={`cursor-pointer rounded-ctl border px-3 py-1.5 font-display text-sm font-bold transition-colors ${
                 site === s.id ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
@@ -162,7 +162,7 @@ export function RatingHistory() {
               type="button"
               aria-pressed={control === key}
               onClick={() => setControl(key)}
-              className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors ${
+              className={`cursor-pointer rounded-ctl border px-2.5 py-1 font-mono text-xs transition-colors ${
                 control === key ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-ink"
               }`}
             >
@@ -173,7 +173,7 @@ export function RatingHistory() {
       </div>
 
       {/* Headline numbers */}
-      <dl className="mt-5 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+      <dl className="overflow-hidden mt-5 grid grid-cols-2 gap-px rounded-box border border-line bg-line sm:grid-cols-4">
         {[
           { label: "Current", value: stats ? String(stats.current[1]) : "—", sub: stats ? fmtDate(stats.current[0]) : "" },
           { label: "Peak", value: stats ? String(stats.peak[1]) : "—", sub: stats ? fmtDate(stats.peak[0]) : "" },
@@ -192,7 +192,7 @@ export function RatingHistory() {
         ))}
       </dl>
 
-      <div className="mt-3 border border-line bg-paper p-3 sm:p-5">
+      <div className="mt-3 rounded-box border border-line bg-paper p-3 sm:p-5">
         {series.length > 1 ? (
           <Chart key={`${site}-${control}`} series={series} label={`${siteDef.label} ${control} rating`} />
         ) : (
@@ -354,7 +354,7 @@ function Chart({ series, label }: { series: Series; label: string }) {
 
       {h && hover !== null && (
         <div
-          className="pointer-events-none absolute top-1 z-10 -translate-x-1/2 border border-line bg-paper-2 px-2.5 py-1.5 shadow-[3px_3px_0_0_rgb(var(--ink)/0.25)]"
+          className="pointer-events-none absolute top-1 z-10 -translate-x-1/2 rounded-ctl border border-line bg-paper-2 px-2.5 py-1.5 shadow-lg"
           style={{ left: `${Math.min(Math.max((h[0] / width) * 100, 10), 90)}%` }}
         >
           <p className="font-mono text-sm font-semibold tabular-nums text-ink">{series[hover][1]}</p>

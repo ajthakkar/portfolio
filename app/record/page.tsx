@@ -31,7 +31,7 @@ export default function RecordPage() {
             <a
               key={s}
               href={`#${s.toLowerCase()}`}
-              className="border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-ink/30 hover:text-ink"
+              className="rounded-ctl border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-ink/30 hover:text-ink"
             >
               {s}
             </a>
@@ -77,7 +77,7 @@ export default function RecordPage() {
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-faint sm:pt-1">{g.label}</dt>
                 <dd className="flex flex-wrap gap-1.5">
                   {g.items.split(/,\s*(?![^()]*\))/).map((item) => (
-                    <span key={item} className="border border-line bg-paper-2/60 px-2 py-1 text-[13px] text-ink">
+                    <span key={item} className="rounded-ctl border border-line bg-paper-2/60 px-2 py-1 text-[13px] text-ink">
                       {item}
                     </span>
                   ))}

@@ -60,7 +60,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="interests-heading" className="pt-20 sm:pt-24">
         <SectionTitle kicker="Interests" title={<span id="interests-heading">What I do for fun</span>} />
-        <ul className="grid gap-px overflow-hidden border border-line bg-line pt-px sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-px overflow-hidden rounded-box border border-line bg-line pt-px sm:grid-cols-2 lg:grid-cols-3">
           {about.interests.map((item, i) => (
             <li key={item.name} className="group bg-paper p-5 transition-colors hover:bg-paper-2 sm:p-6">
               <p className="flex items-center gap-2.5">
@@ -95,7 +95,7 @@ export default function AboutPage() {
               ))}
               <TransitionLink
                 href="/projects/plays-like-me/"
-                className="inline-flex items-center gap-1.5 border border-line px-3.5 py-2 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-1.5 rounded-ctl border border-line px-3.5 py-2 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Or play the AI trained on my games
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />

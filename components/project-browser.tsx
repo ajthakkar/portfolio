@@ -35,12 +35,12 @@ export function ProjectBrowser() {
     <div className="space-y-6">
       <div role="group" aria-label="Filter projects by area" className="flex flex-wrap gap-2">
         <FilterChip active={area === "all"} onClick={() => choose("all")}>
-          All <span className="opacity-60">{cases.length}</span>
+          All <span className="opacity-90">{cases.length}</span>
         </FilterChip>
         {branches.map((b) => (
           <FilterChip key={b.id} active={area === b.id} onClick={() => choose(b.id)}>
             <PieceIcon piece={b.piece} className="h-3.5 w-3.5" />
-            {b.name} <span className="opacity-60">{count(b.id)}</span>
+            {b.name} <span className="opacity-90">{count(b.id)}</span>
           </FilterChip>
         ))}
       </div>
@@ -55,7 +55,12 @@ export function ProjectBrowser() {
                     <p className="label text-muted">
                       {c.area} · {c.period}
                     </p>
-                    <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink">{c.title}</h2>
+                    <h2
+                      className="vt-name w-fit font-display text-2xl font-bold tracking-[-0.02em] text-ink"
+                      style={{ "--vt-name": `title-${c.slug}` } as React.CSSProperties}
+                    >
+                      {c.title}
+                    </h2>
                   </div>
                 </div>
                 <p className="text-sm leading-relaxed text-muted sm:text-[15px]">{c.dek}</p>

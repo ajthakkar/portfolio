@@ -2,7 +2,7 @@
 
 export const ogSize = { width: 1200, height: 630 };
 
-const colors = { paper: "#110e17", panel: "#1c1725", ink: "#f3eee4", muted: "#a69eb0", lime: "#c7f74a", line: "#322b3e" };
+const colors = { paper: "#0e0c13", panel: "#2b2636", ink: "#f4f0e8", muted: "#a098aa", lime: "#c7f74a" };
 
 /** Fetch a Google font as TTF for the image renderer. Falls back to the built-in font if offline. */
 async function font(family: string, weight: number) {
@@ -19,7 +19,7 @@ async function font(family: string, weight: number) {
 }
 
 export async function ogFonts() {
-  const [display, sans] = await Promise.all([font("Bricolage Grotesque", 800), font("Instrument Sans", 500)]);
+  const [display, sans] = await Promise.all([font("Bricolage Grotesque", 800), font("Inter", 500)]);
   return [
     ...(display ? [{ name: "Display", data: display, weight: 800 as const, style: "normal" as const }] : []),
     ...(sans ? [{ name: "Sans", data: sans, weight: 500 as const, style: "normal" as const }] : []),
@@ -28,15 +28,15 @@ export async function ogFonts() {
 
 function Corner() {
   const squares = [];
-  for (let y = 0; y < 4; y++)
-    for (let x = 0; x < 4; x++)
+  for (let y = 0; y < 2; y++)
+    for (let x = 0; x < 2; x++)
       squares.push(
         <div
           key={`${x}-${y}`}
-          style={{ width: 34, height: 34, background: (x + y) % 2 === 0 ? colors.lime : colors.panel }}
+          style={{ width: 38, height: 38, background: (x + y) % 2 === 0 ? colors.lime : colors.panel }}
         />,
       );
-  return <div style={{ display: "flex", flexWrap: "wrap", width: 136, height: 136 }}>{squares}</div>;
+  return <div style={{ display: "flex", flexWrap: "wrap", width: 76, height: 76, borderRadius: 18, overflow: "hidden" }}>{squares}</div>;
 }
 
 export function OgCard({ kicker, title, lines, highlight }: { kicker: string; title: string; lines: string[]; highlight?: string }) {
@@ -51,7 +51,6 @@ export function OgCard({ kicker, title, lines, highlight }: { kicker: string; ti
         background: colors.paper,
         padding: "64px 72px",
         fontFamily: "Sans",
-        borderBottom: `10px solid ${colors.lime}`,
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
@@ -73,20 +72,7 @@ export function OgCard({ kicker, title, lines, highlight }: { kicker: string; ti
           {title}
         </div>
         {highlight && (
-          <div style={{ display: "flex" }}>
-            <div
-              style={{
-                display: "flex",
-                background: colors.lime,
-                color: colors.paper,
-                fontFamily: "Display",
-                fontSize: 34,
-                padding: "6px 16px",
-              }}
-            >
-              {highlight}
-            </div>
-          </div>
+          <div style={{ display: "flex", color: colors.lime, fontFamily: "Display", fontSize: 38 }}>{highlight}</div>
         )}
         {lines.map((line) => (
           <div key={line} style={{ display: "flex", fontSize: 32, color: colors.muted, maxWidth: 1000, lineHeight: 1.3 }}>

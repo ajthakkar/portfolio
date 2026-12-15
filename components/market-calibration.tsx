@@ -71,7 +71,7 @@ export function MarketCalibration() {
                 setHorizon(id);
                 setActive(null);
               }}
-              className={`cursor-pointer border px-3 py-1.5 font-display text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`cursor-pointer rounded-ctl border px-3 py-1.5 font-display text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                 horizon === id ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
@@ -90,7 +90,7 @@ export function MarketCalibration() {
                 if (c !== "All") setHorizon("7");
                 setActive(null);
               }}
-              className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors ${
+              className={`cursor-pointer rounded-ctl border px-2.5 py-1 font-mono text-xs transition-colors ${
                 category === c ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-ink"
               }`}
             >
@@ -100,14 +100,14 @@ export function MarketCalibration() {
         </div>
       </div>
 
-      <div className="mt-3 grid gap-6 border border-line bg-paper p-4 sm:p-6 lg:grid-cols-[minmax(0,380px)_1fr] lg:items-center">
+      <div className="mt-3 grid gap-6 rounded-box border border-line bg-paper p-4 sm:p-6 lg:grid-cols-[minmax(0,380px)_1fr] lg:items-center">
         {!data || !group ? (
           <div className="grid h-[300px] place-items-center text-sm text-muted lg:col-span-2">
             {failed ? "The data couldn't load. Try refreshing." : "Loading markets…"}
           </div>
         ) : (
           <>
-            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Market price against how often the event happened" className="w-full max-w-[380px]">
+            <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Market price against how often the event happened" className="w-full max-w-[380px]">
               {ticks.map((t) => (
                 <g key={t}>
                   <line x1={x(t)} x2={x(t)} y1={y(0)} y2={y(1)} className="stroke-line" strokeWidth={1} />

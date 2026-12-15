@@ -185,7 +185,7 @@ export default function RolePage({ params }: Params) {
           <Section title="Skills">
             <ul className="flex flex-wrap gap-1.5">
               {view.skills.map((s) => (
-                <li key={s} className="border border-line bg-paper-2/60 px-2 py-1 text-[13px] text-ink">
+                <li key={s} className="rounded-ctl border border-line bg-paper-2/60 px-2 py-1 text-[13px] text-ink">
                   {s}
                 </li>
               ))}

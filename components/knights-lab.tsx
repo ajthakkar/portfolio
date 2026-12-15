@@ -181,7 +181,7 @@ export function KnightsLab() {
   return (
     <div className="space-y-5">
       {/* Controls */}
-      <div className="flex flex-col gap-4 border border-line bg-paper-2/60 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-box border border-line bg-paper-2/60 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div className="flex items-center gap-2">
             <span className="label text-muted">Board</span>
@@ -195,7 +195,7 @@ export function KnightsLab() {
                   setStart(0);
                   reset(size, 0);
                 }}
-                className={`cursor-pointer border px-2 py-1 font-mono text-xs transition-colors ${
+                className={`cursor-pointer rounded-ctl border px-2 py-1 font-mono text-xs transition-colors ${
                   n === size ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-ink"
                 }`}
               >
@@ -208,7 +208,7 @@ export function KnightsLab() {
             <select
               value={start}
               onChange={(e) => pick(Number(e.target.value))}
-              className="cursor-pointer border border-line bg-paper px-2 py-1 font-mono text-xs text-ink"
+              className="cursor-pointer rounded-ctl border border-line bg-paper px-2 py-1 font-mono text-xs text-ink"
             >
               {Array.from({ length: n * n }, (_, sq) => (
                 <option key={sq} value={sq}>
@@ -307,7 +307,7 @@ function RacerBoard({ racer, n, start, onPick }: { racer: Racer; n: number; star
           </span>
         </span>
       </figcaption>
-      <div className={`border-2 p-1 transition-colors ${done ? "border-accent" : "border-line"}`}>
+      <div className={`rounded-box border-2 p-1 transition-colors ${done ? "border-accent" : "border-line"}`}>
         <svg viewBox={`0 0 ${n * S} ${n * S}`} className="block w-full" role="img" aria-label={`${title}: ${statusText(racer)}`}>
           {Array.from({ length: n * n }, (_, sq) => {
             const [cx, cy] = center(sq);

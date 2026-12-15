@@ -43,7 +43,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={value === o.id}
             onClick={() => onChange(o.id)}
-            className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors ${
+            className={`cursor-pointer rounded-ctl border px-2.5 py-1 font-mono text-xs transition-colors ${
               value === o.id ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-ink"
             }`}
           >
@@ -214,7 +214,7 @@ export default function PlaysLikeMe() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-10">
       <div ref={boxRef} className="w-full max-w-[480px]">
-        <div className="overflow-hidden border border-ink/15 shadow-sm">
+        <div className="overflow-hidden rounded-box border border-ink/15 shadow-sm">
           <Chessboard
             id="plays-like-me"
             position={fen}
@@ -236,14 +236,14 @@ export default function PlaysLikeMe() {
           <button
             type="button"
             onClick={() => newGame("w")}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-ctl border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
           >
             <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" /> New game as White
           </button>
           <button
             type="button"
             onClick={() => newGame("b")}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-ctl border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink"
           >
             <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" /> As Black
           </button>
@@ -251,7 +251,7 @@ export default function PlaysLikeMe() {
             type="button"
             onClick={undo}
             disabled={g.history().length === 0}
-            className="inline-flex cursor-pointer items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-ctl border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-ink/30 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Undo2 aria-hidden="true" className="h-3.5 w-3.5" /> Take back
           </button>
@@ -287,7 +287,7 @@ export default function PlaysLikeMe() {
           <Segmented label="Its clock" value={clock} options={CLOCKS} onChange={setClock} />
         </div>
 
-        <div className="border border-line bg-paper-2/60 p-4">
+        <div className="rounded-box border border-line bg-paper-2/60 p-4">
           <p className="mb-3 text-sm text-copy">
             {sideToMove === "you" ? "If I were in your seat here, the model thinks I'd play:" : "What it's choosing between:"}
           </p>

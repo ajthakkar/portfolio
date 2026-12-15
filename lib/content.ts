@@ -896,7 +896,7 @@ export const cases: Case[] = [
     stats: [
       { value: "5", label: "short versions, one per kind of role, each with its own resume" },
       { value: "0", label: "accessibility errors on axe-core, in both themes" },
-      { value: "20", label: "skills, each linked to the projects that show it" },
+      { value: "19", label: "skills, each linked to the work that shows it" },
     ],
     position: [
       "I wanted one place to show my work that doesn't read like a resume.",
@@ -913,12 +913,12 @@ export const cases: Case[] = [
       {
         glyph: "!",
         title: "Make the work the point",
-        body: "The strongest portfolios I studied led with proof, so every skill links to the projects that back it.",
+        body: "The strongest portfolios I studied led with proof, so every skill links to the work that backs it.",
       },
       {
         glyph: "?!",
         title: "The game theme, and why I dropped it",
-        body: "The second version had a title screen, a skill tree, and an XP bar. It was fun, but it read as a game before it read as my work. So I took the game layer out, kept the colors and transitions, and left chess in a few details: piece icons, annotation marks, and a puzzle.",
+        body: "For a while this site had a title screen, a skill tree, and an XP bar. It was fun, but it read as a game before it read as my work. So I took the game layer out, kept the colors and the transitions, and left chess in a few details: piece icons, annotation marks, and a puzzle.",
       },
       {
         glyph: "!",
@@ -1116,7 +1116,7 @@ export const puzzle = {
   hint: "The king is boxed in by its own pieces. Make it worse.",
 };
 
-/* ─────────────────────────────── Skill tree ─────────────────────────────── */
+/* ─────────────────────────────── Skills ─────────────────────────────── */
 
 export type Piece = "king" | "queen" | "rook" | "bishop" | "knight";
 export type Proof = { label: string; href: string };
@@ -1204,19 +1204,6 @@ export const branches: Branch[] = [
   },
 ];
 
-/** Projects that are underway or not started. They show in the quest log but have no page yet. */
-export type UpcomingQuest = {
-  title: string;
-  branch: string;
-  state: "training" | "locked";
-  dek: string;
-  rewards: string[];
-};
-
-export const upcoming: UpcomingQuest[] = [];
-
-export type SkillState = "unlocked" | "training" | "locked";
-
 export function skillProof(skill: Skill): Proof[] {
   const fromProjects = cases
     .filter((c) => c.rewards.includes(skill.id))
@@ -1224,12 +1211,6 @@ export function skillProof(skill: Skill): Proof[] {
   return [...fromProjects, ...(skill.proof ?? [])];
 }
 
-export function skillState(skill: Skill): SkillState {
-  if (skillProof(skill).length > 0) return "unlocked";
-  if (upcoming.some((q) => q.state === "training" && q.rewards.includes(skill.id))) return "training";
-  return "locked";
-}
-
-export const allSkills = branches.flatMap((b) => b.skills);
+const allSkills = branches.flatMap((b) => b.skills);
 export const skillName = (id: string) => allSkills.find((s) => s.id === id)?.name ?? id;
 export const branchName = (id: string) => branches.find((b) => b.id === id)?.name ?? id;

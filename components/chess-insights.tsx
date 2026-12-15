@@ -139,7 +139,7 @@ export function ChessInsights() {
               type="button"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`cursor-pointer border px-3 py-1.5 font-display text-sm font-bold transition-colors ${
+              className={`cursor-pointer rounded-ctl border px-3 py-1.5 font-display text-sm font-bold transition-colors ${
                 tab === t.id ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
@@ -155,7 +155,7 @@ export function ChessInsights() {
                 type="button"
                 aria-pressed={filter === id}
                 onClick={() => setFilter(id)}
-                className={`cursor-pointer border px-2.5 py-1 font-mono text-xs transition-colors ${
+                className={`cursor-pointer rounded-ctl border px-2.5 py-1 font-mono text-xs transition-colors ${
                   filter === id ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:text-ink"
                 }`}
               >
@@ -166,7 +166,7 @@ export function ChessInsights() {
         )}
       </div>
 
-      <div className="mt-3 border border-line bg-paper p-4 sm:p-6">
+      <div className="mt-3 rounded-box border border-line bg-paper p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <p className="font-display text-xl font-bold tracking-tight text-ink">{current.question}</p>
           {f && tab !== "clock" && (
@@ -299,7 +299,7 @@ function ForestPlot({ sections, eloPerPoint }: { sections: Section[]; eloPerPoin
                     {on && (
                       <span
                         role="tooltip"
-                        className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap border border-line bg-paper-2 px-2.5 py-1.5 text-left shadow-[3px_3px_0_0_rgb(var(--ink)/0.25)]"
+                        className="pointer-events-none absolute bottom-full z-10 mb-1 -translate-x-1/2 whitespace-nowrap rounded-ctl border border-line bg-paper-2 px-2.5 py-1.5 text-left shadow-lg"
                         style={{ left: `${Math.min(Math.max(pct(r.mean), 18), 82)}%` }}
                       >
                         <span className="block font-mono text-sm font-semibold tabular-nums text-ink">

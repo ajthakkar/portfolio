@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { branchName, branches, skillProof, skillState, type Skill } from "@/lib/content";
+import { branchName, branches, skillProof, type Skill } from "@/lib/content";
 import { selectSkill, useSelectedSkill } from "./skill-select";
 import { TransitionLink } from "./transition-link";
 import { PieceIcon } from "./ui";
@@ -15,7 +15,7 @@ export function Skills() {
     <div>
       <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
         {branches.map((branch) => {
-          const shown = branch.skills.filter((s) => skillState(s) === "unlocked");
+          const shown = branch.skills.filter((s) => skillProof(s).length > 0);
           return (
             <div key={branch.id} className="space-y-3">
               <p className="flex items-center gap-2 border-b border-line pb-2.5" title={branch.pieceNote}>
@@ -49,7 +49,7 @@ export function Skills() {
         {current ? (
           <SkillDetail key={current.skill.id} skill={current.skill} branch={current.branch} />
         ) : (
-          <p className="label text-faint">Pick a skill to see the projects behind it</p>
+          <p className="label text-faint">Pick a skill to see the work behind it</p>
         )}
       </div>
     </div>

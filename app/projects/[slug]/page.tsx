@@ -117,7 +117,7 @@ export default function ProjectPage({ params }: Params) {
       </Panel>
 
       {/* Meta + stats */}
-      <Panel className="rise" inner="grid gap-px bg-line sm:grid-cols-2" >
+      <Panel className="rise overflow-hidden" inner="grid gap-px !bg-line sm:grid-cols-2">
         <dl className="grid content-start gap-3 bg-paper-2 p-5 sm:p-6">
           {meta.map((m) => (
             <div key={m.label} className="grid grid-cols-[72px_1fr] gap-3 text-sm">
@@ -240,7 +240,7 @@ export default function ProjectPage({ params }: Params) {
                   <li
                     key={move.title}
                     id={`move-${i + 1}`}
-                    className="scroll-mt-24 border border-line bg-paper-2/60 p-4 transition-colors hover:border-accent/60 sm:p-5"
+                    className="scroll-mt-24 rounded-box border border-line bg-paper-2/60 p-4 transition-colors hover:border-accent/60 sm:p-5"
                   >
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-xs text-faint">{i + 1}.</span>
@@ -273,7 +273,7 @@ export default function ProjectPage({ params }: Params) {
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {c.photos.map((ph, i) => (
                   <figure key={ph.src} className={i === 0 && c.photos!.length % 2 === 1 ? "col-span-2" : ""}>
-                    <div className="overflow-hidden border border-line bg-paper-2">
+                    <div className="overflow-hidden rounded-box border border-line bg-paper-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" className="h-auto w-full" />
                     </div>
