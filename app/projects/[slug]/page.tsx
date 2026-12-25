@@ -24,13 +24,10 @@ export function generateMetadata({ params }: Params): Metadata {
   return c ? pageMeta({ title: c.title, description: c.dek, path: `/projects/${c.slug}/`, image: null }) : {};
 }
 
-function Block({ kicker, title, children }: { kicker: string; title: string; children: React.ReactNode }) {
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="space-y-4">
-      <div className="flex items-baseline gap-3">
-        <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.75rem]">{title}</h2>
-        <span className="label text-faint">{kicker}</span>
-      </div>
+      <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-[1.75rem]">{title}</h2>
       {children}
     </section>
   );
@@ -112,7 +109,6 @@ export default function ProjectPage({ params }: Params) {
 
       {/* The 30-second version */}
       <Panel className="rise mb-3" inner="p-5 sm:p-6">
-        <p className="label mb-4 text-accent">In 30 seconds</p>
         <Tldr items={c.tldr} className="max-w-3xl" />
       </Panel>
 
@@ -141,12 +137,9 @@ export default function ProjectPage({ params }: Params) {
       {c.demo === "knights-tour" && (
         <section aria-labelledby="demo-heading" className="pt-14 lg:pt-20">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-2">
-              <Kicker>Try it</Kicker>
-              <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
-                Race the two searches
-              </h2>
-            </div>
+            <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
+              Race the two searches
+            </h2>
             <p className="max-w-sm text-sm text-muted">
               Both boards start on the same square and take the same number of steps per frame. One of them knows where
               to go.
@@ -159,12 +152,9 @@ export default function ProjectPage({ params }: Params) {
       {c.demo === "chess-insights" && (
         <section aria-labelledby="demo-heading" className="pt-14 lg:pt-20">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-2">
-              <Kicker>Explore it</Kicker>
-              <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
-                Ask my games a question
-              </h2>
-            </div>
+            <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
+              Ask my games a question
+            </h2>
             <p className="max-w-sm text-sm text-muted">
               Every number compares a game to what I usually score at that rating gap, color, and time control, so
               a run of strong or weak opponents doesn&apos;t skew it.
@@ -177,12 +167,9 @@ export default function ProjectPage({ params }: Params) {
       {c.demo === "market-calibration" && (
         <section aria-labelledby="demo-heading" className="pt-14 lg:pt-20">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-2">
-              <Kicker>Explore it</Kicker>
-              <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
-                Do the odds mean what they say?
-              </h2>
-            </div>
+            <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
+              Do the odds mean what they say?
+            </h2>
             <p className="max-w-sm text-sm text-muted">
               Each point groups contracts by their price. If the market is calibrated, the points sit on the dashed line.
             </p>
@@ -194,12 +181,9 @@ export default function ProjectPage({ params }: Params) {
       {c.demo === "plays-like-me" && (
         <section aria-labelledby="demo-heading" className="pt-14 lg:pt-20">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div className="space-y-2">
-              <Kicker>Play it</Kicker>
-              <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
-                Play the model of me
-              </h2>
-            </div>
+            <h2 id="demo-heading" className="font-display text-3xl font-extrabold tracking-[-0.03em] text-ink">
+              Play the model of me
+            </h2>
             <p className="max-w-sm text-sm text-muted">
               Switch its opponent setting to the typical player at my level and watch where the two disagree. That
               difference is what it learned about me.
@@ -218,11 +202,11 @@ export default function ProjectPage({ params }: Params) {
         </div>
 
         <div className="max-w-2xl space-y-14">
-          <Block kicker="Context" title="The position">
+          <Block title="The position">
             <Paragraphs items={c.position} />
           </Block>
 
-          <Block kicker="Approach" title="The plan">
+          <Block title="The plan">
             <ul className="space-y-3 text-[15px] leading-[1.75] text-copy sm:text-base">
               {c.plan.map((p) => (
                 <li key={p} className="flex gap-3">
@@ -234,7 +218,7 @@ export default function ProjectPage({ params }: Params) {
           </Block>
 
           {c.moves.length > 0 && (
-            <Block kicker="Decisions" title="Key moves">
+            <Block title="Key moves">
               <ol className="space-y-3">
                 {c.moves.map((move, i) => (
                   <li
@@ -254,7 +238,7 @@ export default function ProjectPage({ params }: Params) {
             </Block>
           )}
 
-          <Block kicker="Outcome" title="Result">
+          <Block title="Result">
             <Paragraphs items={c.outcome} />
             {c.links && (
               <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs text-accent">
@@ -269,7 +253,7 @@ export default function ProjectPage({ params }: Params) {
           </Block>
 
           {c.photos && c.photos.length > 0 && (
-            <Block kicker="From the project" title="Photos">
+            <Block title="Photos">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 {c.photos.map((ph, i) => (
                   <figure key={ph.src} className={i === 0 && c.photos!.length % 2 === 1 ? "col-span-2" : ""}>
@@ -288,7 +272,7 @@ export default function ProjectPage({ params }: Params) {
           )}
 
           {c.press && c.press.length > 0 && (
-            <Block kicker="Press" title="Coverage">
+            <Block title="Coverage">
               <ul className="divide-y divide-line border-y border-line">
                 {c.press.map((pr) => (
                   <li key={pr.href}>
@@ -313,7 +297,7 @@ export default function ProjectPage({ params }: Params) {
           )}
 
           {c.postGame.length > 0 && (
-            <Block kicker="What I'd change" title="Post-game">
+            <Block title="What I'd change">
               <Paragraphs items={c.postGame} />
             </Block>
           )}

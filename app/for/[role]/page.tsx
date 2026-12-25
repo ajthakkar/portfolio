@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ContactCta } from "@/components/contact-cta";
+import { LinkIcon } from "@/components/link-icon";
 import { Tldr } from "@/components/tldr";
 import { TransitionLink } from "@/components/transition-link";
 import { Card, Chip, ExternalLink, Kicker, Panel } from "@/components/ui";
@@ -105,15 +106,18 @@ export default function RolePage({ params }: Params) {
             rel="noopener noreferrer"
             className="btn btn-primary btn-sm"
           >
-            <FileText aria-hidden="true" className="h-4 w-4" />
+            <LinkIcon label="Resume" />
             Resume (PDF)
           </a>
           {profile.links
             .filter((link) => link.href !== profile.resume)
             .map((link) => (
-            <ExternalLink key={link.label} href={link.href} className="py-1 hover:text-ink">
-              {link.label}
-            </ExternalLink>
+            <span key={link.label} className="inline-flex items-center gap-1.5">
+              <LinkIcon label={link.label} className="h-3.5 w-3.5" />
+              <ExternalLink href={link.href} className="py-1 hover:text-ink">
+                {link.label}
+              </ExternalLink>
+            </span>
           ))}
           <TransitionLink href="/" className="link-underline inline-flex items-center gap-1 py-1 text-accent">
             Full site

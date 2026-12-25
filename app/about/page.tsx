@@ -4,7 +4,7 @@ import { ContactCta } from "@/components/contact-cta";
 import { PuzzleLoader } from "@/components/puzzle-loader";
 import { TransitionLink } from "@/components/transition-link";
 import { RatingHistory } from "@/components/rating-history";
-import { Gaps, Kicker, SectionTitle } from "@/components/ui";
+import { Gaps, SectionTitle } from "@/components/ui";
 import { about, playLinks, profile } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
@@ -19,7 +19,6 @@ export default function AboutPage() {
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <header className="grid gap-10 pb-6 pt-12 sm:pt-20 md:grid-cols-[1fr_240px] md:items-start md:gap-14">
         <div className="space-y-5">
-          <Kicker className="rise">About</Kicker>
           <h1
             className="rise font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.04em] text-ink sm:text-7xl"
             style={{ "--i": 1 } as React.CSSProperties}
@@ -59,16 +58,11 @@ export default function AboutPage() {
       </div>
 
       <section aria-labelledby="interests-heading" className="pt-20 sm:pt-24">
-        <SectionTitle kicker="Interests" title={<span id="interests-heading">What I do for fun</span>} />
+        <SectionTitle title={<span id="interests-heading">What I do for fun</span>} />
         <ul className="grid gap-px overflow-hidden rounded-box border border-line bg-line pt-px sm:grid-cols-2 lg:grid-cols-3">
-          {about.interests.map((item, i) => (
+          {about.interests.map((item) => (
             <li key={item.name} className="group bg-paper p-5 transition-colors hover:bg-paper-2 sm:p-6">
-              <p className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="font-mono text-[11px] text-faint">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="font-display text-xl font-bold tracking-tight text-ink">{item.name}</span>
-              </p>
+              <p className="font-display text-xl font-bold tracking-tight text-ink">{item.name}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{item.line}</p>
             </li>
           ))}
@@ -77,7 +71,6 @@ export default function AboutPage() {
 
       <section id="ratings" aria-labelledby="ratings-heading" className="scroll-mt-20 pt-20 sm:pt-24">
         <SectionTitle
-          kicker="Rating history"
           title={<span id="ratings-heading">Every rated game, charted</span>}
           aside={
             <div className="flex flex-wrap gap-3 sm:justify-end">
@@ -110,7 +103,6 @@ export default function AboutPage() {
 
       <section id="puzzle" aria-labelledby="puzzle-heading" className="scroll-mt-20 pt-20 sm:pt-24">
         <SectionTitle
-          kicker="Your move"
           title={<span id="puzzle-heading">A puzzle from my games</span>}
           aside={<p className="max-w-xs text-sm text-muted sm:text-right">I found it with seconds on the clock. You have all the time you want.</p>}
         />

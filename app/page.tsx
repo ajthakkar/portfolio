@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { ChessRating } from "@/components/chess-rating";
 import { ContactCta } from "@/components/contact-cta";
+import { LinkIcon } from "@/components/link-icon";
 import { Reveal } from "@/components/reveal";
 import { RoleList } from "@/components/role-list";
 import { LocalTime } from "@/components/site-chrome";
 import { Skills } from "@/components/skills";
 import { TransitionLink } from "@/components/transition-link";
-import { ExternalLink, Gaps, Kicker, Panel, SectionTitle, Ticker } from "@/components/ui";
+import { ExternalLink, Gaps, Panel, SectionTitle, Ticker } from "@/components/ui";
 import { WorkList } from "@/components/work-list";
 import { experience, highlights, now, profile } from "@/lib/content";
 import { pageMeta, SITE_URL, siteDescription } from "@/lib/meta";
@@ -50,8 +51,7 @@ function AtAGlance() {
   return (
     <Panel className="rise glance" inner="p-5 sm:p-6">
       <div className="flex items-center justify-between border-b border-line pb-3">
-        <p className="label text-ink">At a glance</p>
-        <p className="label text-faint">Class of 2029</p>
+        <p className="font-display text-base font-bold tracking-tight text-ink">Class of 2029</p>
       </div>
       <dl className="divide-y divide-line">
         <Row label="Studying">{profile.standing}</Row>
@@ -77,7 +77,8 @@ function AtAGlance() {
 }
 
 export default function Home() {
-  const links = profile.links.filter((l) => l.label !== "Resume");
+  const linkedin = profile.links.find((l) => l.label === "LinkedIn");
+  const links = profile.links.filter((l) => l.label !== "Resume" && l.label !== "LinkedIn");
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
@@ -105,9 +106,15 @@ export default function Home() {
                 <ArrowDown aria-hidden="true" className="h-4 w-4" />
               </a>
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <LinkIcon label="Resume" />
                 Resume
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </a>
+              {linkedin && (
+                <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  <LinkIcon label="LinkedIn" />
+                  LinkedIn
+                </a>
+              )}
             </div>
             <nav
               aria-label="Profile links"
@@ -115,9 +122,12 @@ export default function Home() {
               style={stagger(4)}
             >
               {links.map((link) => (
-                <ExternalLink key={link.label} href={link.href} className="py-1 hover:text-ink">
-                  {link.label}
-                </ExternalLink>
+                <span key={link.label} className="inline-flex items-center gap-1.5">
+                  <LinkIcon label={link.label} className="h-3.5 w-3.5" />
+                  <ExternalLink href={link.href} className="py-1 hover:text-ink">
+                    {link.label}
+                  </ExternalLink>
+                </span>
               ))}
             </nav>
             <nav aria-label="Short versions by role" className="rise space-y-2.5" style={stagger(5)}>
@@ -150,19 +160,15 @@ export default function Home() {
         <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 pt-16 sm:pt-24">
           <Reveal>
             <SectionTitle
-              kicker="Selected work"
               title={<span id="projects-heading">Projects</span>}
               aside={
-                <div className="max-w-xs space-y-2 sm:text-right">
-                  <p className="text-sm text-muted">The strongest work first. Each project lists the skills it shows.</p>
-                  <TransitionLink
-                    href="/projects/"
-                    className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-accent"
-                  >
-                    All projects, by area
-                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </TransitionLink>
-                </div>
+                <TransitionLink
+                  href="/projects/"
+                  className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-accent"
+                >
+                  All projects, by area
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </TransitionLink>
               }
             />
           </Reveal>
@@ -174,11 +180,7 @@ export default function Home() {
         {/* Skills */}
         <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-20 pt-24 sm:pt-32">
           <Reveal>
-            <SectionTitle
-              kicker="Skills"
-              title={<span id="skills-heading">What I can do, and where it shows</span>}
-              aside={<p className="max-w-xs text-sm text-muted sm:text-right">Pick a skill to see the work behind it.</p>}
-            />
+            <SectionTitle title={<span id="skills-heading">Skills</span>} />
           </Reveal>
           <Reveal className="pt-8" index={1}>
             <Skills />
@@ -189,7 +191,6 @@ export default function Home() {
         <section aria-labelledby="experience-heading" className="pt-24 sm:pt-32">
           <Reveal>
             <SectionTitle
-              kicker="Background"
               title={<span id="experience-heading">Experience</span>}
               aside={
                 <TransitionLink
@@ -212,10 +213,9 @@ export default function Home() {
           <Reveal>
             <Panel inner="flex flex-col gap-4 p-5 sm:flex-row sm:gap-10 sm:p-6">
               <div className="shrink-0 sm:w-40">
-                <Kicker>Now</Kicker>
-                <p id="now-heading" className="mt-2 font-display text-xl font-bold tracking-tight text-ink">
+                <h2 id="now-heading" className="font-display text-xl font-bold tracking-tight text-ink">
                   {now.label}
-                </p>
+                </h2>
               </div>
               <ul className="space-y-2.5">
                 {now.items.map((item) => (

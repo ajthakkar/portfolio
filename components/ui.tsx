@@ -97,18 +97,15 @@ export function GlyphLegend() {
   );
 }
 
-/** The small label above a heading, e.g. "Selected work". */
+/** A small label above a page title. Use it only for facts (dates, areas), never as a caption that restates the heading. */
 export function Kicker({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`label kicker ${className}`}>{children}</p>;
 }
 
-export function SectionTitle({ kicker, title, aside }: { kicker: string; title: ReactNode; aside?: ReactNode }) {
+export function SectionTitle({ title, aside }: { title: ReactNode; aside?: ReactNode }) {
   return (
     <div className="flex flex-col gap-3 border-b border-line pb-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="space-y-2.5">
-        <Kicker>{kicker}</Kicker>
-        <h2 className="section-title font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-[2.6rem]">{title}</h2>
-      </div>
+      <h2 className="section-title font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-[2.6rem]">{title}</h2>
       {aside}
     </div>
   );
