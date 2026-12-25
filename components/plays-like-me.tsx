@@ -101,6 +101,7 @@ export default function PlaysLikeMe() {
       .catch(() => setFailed(true));
   }, []);
 
+  // Measure inside the border. Counting it would make the board resize its own container, forever.
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
@@ -212,9 +213,9 @@ export default function PlaysLikeMe() {
   const sideToMove = g.turn() === you ? "you" : "it";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-10">
-      <div ref={boxRef} className="w-full max-w-[480px]">
-        <div className="overflow-hidden rounded-box border border-ink/15 shadow-sm">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-10">
+      <div className="w-full max-w-[480px]">
+        <div ref={boxRef} className="overflow-hidden rounded-box border border-ink/15 shadow-sm">
           <Chessboard
             id="plays-like-me"
             position={fen}
