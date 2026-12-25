@@ -31,13 +31,13 @@ export function SiteHeader() {
         scrolled ? "border-line" : "border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 max-[339px]:gap-2 max-[339px]:px-3 sm:px-6">
         <TransitionLink href="/" className="group flex items-center gap-2.5" aria-label={`${profile.name}, home`}>
           <Mark />
           <span className="hidden font-display text-[17px] font-bold tracking-tight text-ink sm:inline">{profile.name}</span>
         </TransitionLink>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Main" className="mr-1 flex items-center">
+          <nav aria-label="Main" className="mr-1 flex items-center max-[339px]:mr-0">
             {nav.map((item) => {
               const active = pathname.startsWith(item.match);
               return (
@@ -45,7 +45,7 @@ export function SiteHeader() {
                   key={item.label}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`nav-link relative px-2.5 py-3 text-sm font-medium transition-colors sm:px-3 ${
+                  className={`nav-link relative px-2.5 py-3 text-sm font-medium transition-colors max-[379px]:px-2 max-[339px]:px-1 sm:px-3 ${
                     active ? "text-ink" : "text-muted hover:text-ink"
                   }`}
                 >

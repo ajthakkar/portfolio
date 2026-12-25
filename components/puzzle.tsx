@@ -24,6 +24,7 @@ export default function Puzzle() {
   const boxRef = useRef<HTMLDivElement>(null);
   const dark = useIsDark();
 
+  // Measure inside the border. Counting it would make the board resize its own container, forever.
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
@@ -122,9 +123,10 @@ export default function Puzzle() {
           : "Black recaptured. Finish it.";
 
   return (
-    <div className="grid gap-6 sm:grid-cols-[minmax(0,360px)_1fr] sm:items-center sm:gap-10">
-      <div ref={boxRef} className="w-full">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,360px)_1fr] sm:items-center sm:gap-10">
+      <div className="w-full">
         <div
+          ref={boxRef}
           onAnimationEnd={() => setShaking(false)}
           className={`overflow-hidden rounded-box border border-ink/15 shadow-sm ${shaking ? "animate-shake" : ""}`}
         >
