@@ -175,7 +175,7 @@ export function CommandMenu() {
         type="button"
         onClick={() => window.dispatchEvent(new Event("open-command-menu"))}
         aria-label="Open command menu"
-        className="flex h-8 cursor-pointer items-center gap-2 rounded-ctl border border-line px-2.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
+        className="tap-grow flex h-8 cursor-pointer items-center gap-2 rounded-ctl border border-line px-2.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
       >
         <Search aria-hidden="true" className="h-3.5 w-3.5" />
         <kbd className="hidden font-mono sm:inline">{isMac ? "⌘K" : "Ctrl K"}</kbd>

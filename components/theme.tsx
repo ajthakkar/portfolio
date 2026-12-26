@@ -68,7 +68,7 @@ export function ThemeToggle() {
       }}
       aria-label={dark ? "Switch to day mode" : "Switch to night mode"}
       title={dark ? "Day" : "Night"}
-      className="grid h-8 w-8 cursor-pointer place-items-center rounded-ctl border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+      className="tap-grow grid h-8 w-8 cursor-pointer place-items-center rounded-ctl border border-line text-muted transition-colors hover:border-accent hover:text-accent"
     >
       {dark ? <Sun aria-hidden="true" className="h-3.5 w-3.5" /> : <Moon aria-hidden="true" className="h-3.5 w-3.5" />}
     </button>

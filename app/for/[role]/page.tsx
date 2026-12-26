@@ -175,7 +175,7 @@ export default function RolePage({ params }: Params) {
               </li>
             ))}
           </ul>
-          <TransitionLink href="/record/" className="link-underline inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-ink">
+          <TransitionLink href="/record/" className="tap-grow link-underline inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-ink">
             Full record
             <ArrowRight aria-hidden="true" className="h-3 w-3" />
           </TransitionLink>
@@ -206,16 +206,16 @@ export default function RolePage({ params }: Params) {
 
       <ContactCta resume={view.resume} lookingFor={view.lookingFor} className="pt-16" />
 
-      <nav aria-label="Other short versions" className="mt-16 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+      <nav aria-label="Other short versions" className="mt-16 flex flex-col gap-3 border-t border-line pt-6 [@media(pointer:coarse)]:gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted [@media(pointer:coarse)]:gap-y-4">
           <span className="label">Other versions</span>
           {others.map((r) => (
-            <TransitionLink key={r.slug} href={`/for/${r.slug}/`} className="link-underline py-1 hover:text-ink">
+            <TransitionLink key={r.slug} href={`/for/${r.slug}/`} className="tap-grow link-underline py-1 hover:text-ink">
               {r.label}
             </TransitionLink>
           ))}
         </p>
-        <TransitionLink href="/" className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent">
+        <TransitionLink href="/" className="tap-grow inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent">
           Everything, on the full site
           <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </TransitionLink>

@@ -64,7 +64,7 @@ export default function ProjectPage({ params }: Params) {
       <div className="pt-8 sm:pt-12">
         <TransitionLink
           href="/projects/"
-          className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-muted transition-colors hover:text-ink"
+          className="tap-grow group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-muted transition-colors hover:text-ink"
         >
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           All projects
@@ -257,9 +257,9 @@ export default function ProjectPage({ params }: Params) {
           <Block kicker="Outcome" title="Result">
             <Paragraphs items={c.outcome} />
             {c.links && (
-              <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs text-accent">
+              <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs text-accent [@media(pointer:coarse)]:gap-y-7">
                 {c.links.map((l) => (
-                  <ExternalLink key={l.href} href={l.href}>
+                  <ExternalLink key={l.href} href={l.href} className="tap-grow">
                     {l.label}
                   </ExternalLink>
                 ))}

@@ -95,7 +95,7 @@ export default function AboutPage() {
               ))}
               <TransitionLink
                 href="/projects/plays-like-me/"
-                className="inline-flex items-center gap-1.5 rounded-ctl border border-line px-3.5 py-2 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent"
+                className="tap inline-flex items-center gap-1.5 rounded-ctl border border-line px-3.5 py-2 font-display text-sm font-bold text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 Or play the AI trained on my games
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
