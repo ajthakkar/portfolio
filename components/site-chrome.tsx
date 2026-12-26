@@ -66,14 +66,13 @@ export function SiteHeader() {
 /** The logo: a 2×2 corner of a chessboard. Turns a quarter on hover. */
 function Mark() {
   return (
-    <span
-      aria-hidden="true"
-      className="grid h-7 w-7 grid-cols-2 grid-rows-2 overflow-hidden rounded-[7px] border border-ink/20 transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)] group-hover:rotate-90"
-    >
-      <span className="bg-accent" />
-      <span className="bg-sq-dark" />
-      <span className="bg-sq-dark" />
-      <span className="bg-accent" />
+    <span aria-hidden="true" className="tap-grow block">
+      <span className="grid h-7 w-7 grid-cols-2 grid-rows-2 overflow-hidden rounded-[7px] border border-ink/20 transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.7,.2,1)] group-hover:rotate-90">
+        <span className="bg-accent" />
+        <span className="bg-sq-dark" />
+        <span className="bg-sq-dark" />
+        <span className="bg-accent" />
+      </span>
     </span>
   );
 }
@@ -108,10 +107,10 @@ export function SiteFooter() {
           {profile.name} · {profile.location} · <LocalTime />
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href={`mailto:${profile.email}`} className="py-1 transition-colors hover:text-ink">
+          <a href={`mailto:${profile.email}`} className="tap-grow py-1 transition-colors hover:text-ink">
             {profile.email}
           </a>
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="py-1 transition-colors hover:text-ink">
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="tap-grow py-1 transition-colors hover:text-ink">
             Resume
           </a>
           <button

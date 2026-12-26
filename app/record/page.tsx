@@ -31,7 +31,7 @@ export default function RecordPage() {
             <a
               key={s}
               href={`#${s.toLowerCase()}`}
-              className="rounded-ctl border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-ink/30 hover:text-ink"
+              className="tap rounded-ctl border border-line px-3 py-1 font-mono text-[11px] text-muted transition-colors hover:border-ink/30 hover:text-ink"
             >
               {s}
             </a>

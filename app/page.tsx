@@ -59,7 +59,7 @@ function AtAGlance() {
           <ChessRating uscf={uscf && { current: uscf.current, peak: uscf.peak, title: uscfClass(uscf.current) }} />
           <TransitionLink
             href="/about/#ratings"
-            className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-muted transition-colors hover:text-ink"
+            className="tap-grow mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-muted transition-colors hover:text-ink [@media(pointer:coarse)]:mt-4"
           >
             Rating history
             <ArrowRight aria-hidden="true" className="h-3 w-3" />
@@ -194,7 +194,7 @@ export default function Home() {
               aside={
                 <TransitionLink
                   href="/record/"
-                  className="group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-ink"
+                  className="tap-grow group inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-ink"
                 >
                   Experience, honors, and education
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
