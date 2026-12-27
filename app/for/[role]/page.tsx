@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { ContactCta } from "@/components/contact-cta";
-import { LinkIcon } from "@/components/link-icon";
+import { LinkIcon, ProfileLink } from "@/components/link-icon";
 import { Tldr } from "@/components/tldr";
 import { TransitionLink } from "@/components/transition-link";
-import { Card, Chip, ExternalLink, Kicker, Panel } from "@/components/ui";
+import { Card, Chip, Kicker, Panel } from "@/components/ui";
 import { cases, experience, honors, involvement, profile, skillName, type Case } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 import { roleViews } from "@/lib/roles";
@@ -112,14 +112,9 @@ export default function RolePage({ params }: Params) {
           {profile.links
             .filter((link) => link.href !== profile.resume)
             .map((link) => (
-            <span key={link.label} className="inline-flex items-center gap-1.5">
-              <LinkIcon label={link.label} className="h-3.5 w-3.5" />
-              <ExternalLink href={link.href} className="py-1 hover:text-ink">
-                {link.label}
-              </ExternalLink>
-            </span>
+            <ProfileLink key={link.label} {...link} />
           ))}
-          <TransitionLink href="/" className="link-underline inline-flex items-center gap-1 py-1 text-accent">
+          <TransitionLink href="/" className="link-underline inline-flex items-center gap-1 py-1 text-accent [@media(pointer:coarse)]:min-h-11">
             Full site
             <ArrowRight aria-hidden="true" className="h-3 w-3" />
           </TransitionLink>

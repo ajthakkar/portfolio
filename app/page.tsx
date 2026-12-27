@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { ChessRating } from "@/components/chess-rating";
 import { ContactCta } from "@/components/contact-cta";
-import { LinkIcon } from "@/components/link-icon";
+import { LinkIcon, ProfileLink } from "@/components/link-icon";
 import { Reveal } from "@/components/reveal";
 import { RoleList } from "@/components/role-list";
 import { LocalTime } from "@/components/site-chrome";
 import { Skills } from "@/components/skills";
 import { TransitionLink } from "@/components/transition-link";
-import { ExternalLink, Gaps, Panel, SectionTitle, Ticker } from "@/components/ui";
+import { Gaps, Panel, SectionTitle, Ticker } from "@/components/ui";
 import { WorkList } from "@/components/work-list";
 import { experience, highlights, now, profile } from "@/lib/content";
 import { pageMeta, SITE_URL, siteDescription } from "@/lib/meta";
@@ -122,12 +122,7 @@ export default function Home() {
               style={stagger(4)}
             >
               {links.map((link) => (
-                <span key={link.label} className="inline-flex items-center gap-1.5">
-                  <LinkIcon label={link.label} className="h-3.5 w-3.5" />
-                  <ExternalLink href={link.href} className="py-1 hover:text-ink">
-                    {link.label}
-                  </ExternalLink>
-                </span>
+                <ProfileLink key={link.label} {...link} />
               ))}
             </nav>
             <nav aria-label="Short versions by role" className="rise space-y-2.5" style={stagger(5)}>
@@ -164,7 +159,7 @@ export default function Home() {
               aside={
                 <TransitionLink
                   href="/projects/"
-                  className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-accent"
+                  className="group inline-flex items-center gap-1.5 py-1 font-mono text-xs text-accent [@media(pointer:coarse)]:min-h-11"
                 >
                   All projects, by area
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
