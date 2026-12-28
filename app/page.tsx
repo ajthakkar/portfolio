@@ -89,7 +89,10 @@ export default function Home() {
             <p className="rise label flex flex-wrap items-center gap-2 text-muted" style={stagger(0)}>
               {profile.location} · <LocalTime />
             </p>
-            <h1 className="rise hero-name text-[3.6rem] text-ink sm:text-[5.4rem] lg:text-[6.2rem]" style={stagger(1)}>
+            <h1
+              className="rise hero-name text-[3.6rem] text-ink sm:text-[5.4rem] lg:text-[6.2rem]"
+              style={{ ...stagger(1), "--rise-from": 1, "--rise-blur": "0px" } as React.CSSProperties}
+            >
               <span className="hero-first block">{profile.firstName}</span>
               <span className="hero-last block">{profile.lastName}</span>
             </h1>
