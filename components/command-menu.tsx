@@ -198,18 +198,19 @@ export function CommandMenu() {
                 >
                   <div className="flex items-center gap-2.5 border-b border-line px-4">
                     <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
+                    {/* 16px on touch screens: iPhone Safari zooms the page when you tap a field with smaller text. */}
                     <input
                       ref={inputRef}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Go to a page, project, or action…"
+                      placeholder="Go to a page or project…"
                       role="combobox"
                       aria-expanded={filtered.length > 0}
                       aria-autocomplete="list"
                       aria-label="Search commands"
                       aria-controls="command-list"
                       aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
-                      className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none"
+                      className="h-12 w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none [@media(pointer:coarse)]:text-base"
                     />
                     <button type="button" onClick={close} className="group -mr-4 h-12 shrink-0 cursor-pointer px-4">
                       <span className="sr-only">Close, </span>
