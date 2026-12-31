@@ -234,6 +234,7 @@ export function CommandMenu() {
                               {item.group}
                             </p>
                           )}
+                          {/* Wraps, so on a narrow phone the hint drops below the name and neither gets cut off. */}
                           <div
                             id={`cmd-${item.id}`}
                             role="option"
@@ -241,11 +242,11 @@ export function CommandMenu() {
                             data-index={i}
                             onMouseMove={() => setActive(i)}
                             onClick={() => item.run()}
-                            className={`flex cursor-pointer items-center justify-between gap-3 rounded-ctl px-3 py-2 text-sm ${
+                            className={`flex cursor-pointer flex-wrap items-center justify-between gap-x-3 rounded-ctl px-3 py-2 text-sm [@media(pointer:coarse)]:min-h-11 ${
                               i === active ? "bg-accent/15 text-ink" : "text-copy"
                             }`}
                           >
-                            <span className="truncate">{item.label}</span>
+                            <span className="min-w-0">{item.label}</span>
                             <span
                               className={`flex shrink-0 items-center gap-1 font-mono text-[11px] ${i === active ? "text-copy" : "text-faint"}`}
                             >
