@@ -137,6 +137,19 @@ export function CommandMenu() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // Hold the page still behind the menu. The padding stands in for the scrollbar, so nothing shifts sideways.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = "";
+      root.style.paddingRight = "";
+    };
+  }, [open]);
+
   useEffect(() => setActive(0), [query]);
 
   useEffect(() => {
@@ -160,6 +173,8 @@ export function CommandMenu() {
       event.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
     } else if (event.key === "Enter") {
+      // On the close button, Enter should press the button, not run the highlighted result.
+      if (event.target instanceof HTMLButtonElement) return;
       event.preventDefault();
       filtered[active]?.run();
     } else if (event.key === "Tab") {
