@@ -137,6 +137,19 @@ export function CommandMenu() {
     if (open) inputRef.current?.focus();
   }, [open]);
 
+  // Hold the page still behind the menu. The padding stands in for the scrollbar, so nothing shifts sideways.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = "hidden";
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = "";
+      root.style.paddingRight = "";
+    };
+  }, [open]);
+
   useEffect(() => setActive(0), [query]);
 
   useEffect(() => {
@@ -160,6 +173,8 @@ export function CommandMenu() {
       event.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
     } else if (event.key === "Enter") {
+      // On the close button, Enter should press the button, not run the highlighted result.
+      if (event.target instanceof HTMLButtonElement) return;
       event.preventDefault();
       filtered[active]?.run();
     } else if (event.key === "Tab") {
@@ -188,7 +203,9 @@ export function CommandMenu() {
             {open && (
               <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[14vh]" onKeyDown={onKeyDown}>
                 <div className="absolute inset-0 bg-ink/20 backdrop-blur-[2px] dark:bg-black/50" onClick={close} aria-hidden="true" />
+                {/* Focusable, so a click on a heading keeps focus in here and Esc and the arrows still work. */}
                 <div
+                  tabIndex={-1}
                   role="dialog"
                   aria-modal="true"
                   aria-label="Command menu"
@@ -196,28 +213,43 @@ export function CommandMenu() {
                 >
                   <div className="flex items-center gap-2.5 border-b border-line px-4">
                     <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
+                    {/* 16px on touch screens: iPhone Safari zooms the page when you tap a field with smaller text. */}
                     <input
                       ref={inputRef}
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Go to a page, project, or action…"
+                      placeholder="Go to a page or project…"
+                      role="combobox"
+                      aria-expanded={filtered.length > 0}
+                      aria-autocomplete="list"
                       aria-label="Search commands"
                       aria-controls="command-list"
                       aria-activedescendant={filtered[active] ? `cmd-${filtered[active].id}` : undefined}
-                      className="h-12 w-full bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none"
+                      className="h-12 w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-faint focus-visible:outline-none [@media(pointer:coarse)]:text-base"
                     />
-                    <kbd className="shrink-0 rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint">esc</kbd>
+                    <button type="button" onClick={close} className="group -mr-4 h-12 shrink-0 cursor-pointer px-4">
+                      <span className="sr-only">Close, </span>
+                      <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] text-faint transition-colors group-hover:text-ink">
+                        esc
+                      </kbd>
+                    </button>
                   </div>
-                  <ul ref={listRef} id="command-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-1.5">
-                    {filtered.length === 0 && <li className="px-3 py-6 text-center text-sm text-faint">No matches. Try “projects”.</li>}
+                  {/* Always on the page, so screen readers announce the message when it appears. */}
+                  <p role="status" className="text-center text-sm text-faint">
+                    {filtered.length === 0 && <span className="block px-3 pb-3 pt-6">No matches. Try “projects”.</span>}
+                  </p>
+                  <ul ref={listRef} id="command-list" role="listbox" aria-label="Commands" className="max-h-[50vh] overflow-y-auto p-1.5">
                     {filtered.map((item, i) => {
                       const header = item.group !== lastGroup;
                       lastGroup = item.group;
                       return (
                         <li key={item.id} role="presentation">
                           {header && (
-                            <p className="label px-3 pb-1.5 pt-3 text-faint">{item.group}</p>
+                            <p aria-hidden="true" className="label px-3 pb-1.5 pt-3 text-faint">
+                              {item.group}
+                            </p>
                           )}
+                          {/* Wraps, so on a narrow phone the hint drops below the name and neither gets cut off. */}
                           <div
                             id={`cmd-${item.id}`}
                             role="option"
@@ -225,11 +257,11 @@ export function CommandMenu() {
                             data-index={i}
                             onMouseMove={() => setActive(i)}
                             onClick={() => item.run()}
-                            className={`flex cursor-pointer items-center justify-between gap-3 rounded-ctl px-3 py-2 text-sm ${
+                            className={`flex cursor-pointer flex-wrap items-center justify-between gap-x-3 rounded-ctl px-3 py-2 text-sm [@media(pointer:coarse)]:min-h-11 ${
                               i === active ? "bg-accent/15 text-ink" : "text-copy"
                             }`}
                           >
-                            <span className="truncate">{item.label}</span>
+                            <span className="min-w-0">{item.label}</span>
                             <span
                               className={`flex shrink-0 items-center gap-1 font-mono text-[11px] ${i === active ? "text-copy" : "text-faint"}`}
                             >

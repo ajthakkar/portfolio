@@ -208,7 +208,7 @@ export function KnightsLab() {
             <select
               value={start}
               onChange={(e) => pick(Number(e.target.value))}
-              className="cursor-pointer rounded-ctl border border-line bg-paper px-2 py-1 font-mono text-xs text-ink"
+              className="cursor-pointer rounded-ctl border border-line bg-paper px-2 py-1 font-mono text-xs text-ink [@media(pointer:coarse)]:text-base"
             >
               {Array.from({ length: n * n }, (_, sq) => (
                 <option key={sq} value={sq}>

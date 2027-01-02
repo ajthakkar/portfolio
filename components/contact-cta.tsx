@@ -1,6 +1,6 @@
-import { FileText, Mail } from "lucide-react";
 import { profile } from "@/lib/content";
-import { ExternalLink, Kicker, Panel } from "./ui";
+import { LinkIcon } from "./link-icon";
+import { Panel } from "./ui";
 
 /** The "get in touch" block at the end of a page. Role pages pass their own tailored resume and "looking for" line. */
 export function ContactCta({
@@ -17,7 +17,6 @@ export function ContactCta({
     <section aria-labelledby="contact-heading" className={className}>
       <Panel inner="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center md:gap-10">
         <div className="space-y-3">
-          <Kicker>Contact</Kicker>
           <h2 id="contact-heading" className="font-display text-3xl font-bold tracking-[-0.02em] text-ink sm:text-4xl">
             Let&apos;s talk
           </h2>
@@ -30,7 +29,7 @@ export function ContactCta({
             href={`mailto:${profile.email}`}
             className="btn btn-primary"
           >
-            <Mail aria-hidden="true" className="h-4 w-4" />
+            <LinkIcon label="Email" />
             {profile.email}
           </a>
           <a
@@ -39,13 +38,14 @@ export function ContactCta({
             rel="noopener noreferrer"
             className="btn btn-secondary"
           >
-            <FileText aria-hidden="true" className="h-4 w-4" />
+            <LinkIcon label="Resume" />
             Resume (PDF)
           </a>
           {linkedin && (
-            <ExternalLink href={linkedin.href} className="px-1 py-2 font-mono text-xs text-muted hover:text-ink">
+            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <LinkIcon label="LinkedIn" />
               LinkedIn
-            </ExternalLink>
+            </a>
           )}
         </div>
       </Panel>

@@ -100,6 +100,9 @@ export function LocalTime() {
 export function SiteFooter() {
   const [isMac, setIsMac] = useState(false);
   useEffect(() => setIsMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), []);
+  // The site is prebuilt, so the year is checked in the browser too. Otherwise it goes stale every January.
+  const [year, setYear] = useState(2027);
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="mx-auto mt-24 w-full max-w-6xl px-4 pb-10 sm:px-6">
@@ -121,7 +124,7 @@ export function SiteFooter() {
           >
             <kbd className="rounded border border-line px-1 py-px">{isMac ? "⌘K" : "Ctrl K"}</kbd> to search
           </button>
-          <span>© 2026</span>
+          <span>© {year}</span>
         </div>
       </div>
     </footer>

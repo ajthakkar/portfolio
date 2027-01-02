@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { RoleList } from "@/components/role-list";
-import { Kicker, SectionTitle } from "@/components/ui";
+import { SectionTitle } from "@/components/ui";
 import { education, experience, honors, involvement, profile, skills } from "@/lib/content";
 import { pageMeta } from "@/lib/meta";
 
@@ -16,14 +16,13 @@ export default function RecordPage() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <header className="space-y-5 pb-6 pt-12 sm:pt-20">
-        <Kicker className="rise">Experience</Kicker>
         <h1 className="rise font-display text-5xl font-extrabold leading-[0.9] tracking-[-0.04em] text-ink sm:text-7xl" style={{ "--i": 1 } as React.CSSProperties}>
           The <span className="text-accent">track</span> record
         </h1>
         <p className="rise max-w-xl text-base leading-relaxed text-copy sm:text-lg" style={{ "--i": 2 } as React.CSSProperties}>
-          Everything from the resume, in one place. Rows open for detail.{" "}
+          Tap a row for the details, or{" "}
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="link-underline font-medium text-accent">
-            Download the resume (PDF) ↗
+            download the resume (PDF) ↗
           </a>
         </p>
         <nav aria-label="Sections" className="rise flex flex-wrap gap-2 pt-2" style={{ "--i": 3 } as React.CSSProperties}>
@@ -41,21 +40,21 @@ export default function RecordPage() {
 
       <div className="space-y-20 pt-10 sm:space-y-24">
         <section id="experience" className="scroll-mt-20">
-          <SectionTitle kicker="01" title="Experience" />
+          <SectionTitle title="Experience" />
           <div className="pt-3">
             <RoleList roles={experience} id="record-role" initiallyOpen={[0, 1, 2]} />
           </div>
         </section>
 
         <section id="leadership" className="scroll-mt-20">
-          <SectionTitle kicker="02" title="Leadership & involvement" />
+          <SectionTitle title="Leadership & involvement" />
           <div className="pt-3">
             <RoleList roles={involvement} id="record-involvement" />
           </div>
         </section>
 
         <section id="honors" className="scroll-mt-20">
-          <SectionTitle kicker="03" title="Honors & awards" />
+          <SectionTitle title="Honors & awards" />
           <ul className="divide-y divide-line">
             {honors.map((h) => (
               <li key={h.title} className="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
@@ -70,7 +69,7 @@ export default function RecordPage() {
         </section>
 
         <section id="skills" className="scroll-mt-20">
-          <SectionTitle kicker="04" title="Skills" />
+          <SectionTitle title="Skills" />
           <dl className="divide-y divide-line">
             {skills.map((g) => (
               <div key={g.label} className="grid gap-1 py-4 sm:grid-cols-[140px_1fr] sm:gap-6">
@@ -88,7 +87,7 @@ export default function RecordPage() {
         </section>
 
         <section id="education" className="scroll-mt-20">
-          <SectionTitle kicker="05" title="Education" />
+          <SectionTitle title="Education" />
           <ul className="divide-y divide-line">
             {education.map((s) => (
               <li key={s.school} className="grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:gap-6">

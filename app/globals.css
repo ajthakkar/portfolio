@@ -27,6 +27,7 @@ body {
 
 @layer components {
   /* Staggered entrance. Set --i on each element for its place in the sequence. */
+  /* --rise-from: 1 keeps the slide but skips the fade, for text that should be readable on the first frame. */
   .rise {
     animation: rise var(--rise-duration, 0.55s) var(--ease-out) both;
     animation-delay: calc(var(--i, 0) * var(--rise-stagger, 70ms));
@@ -103,7 +104,7 @@ body {
 
 @keyframes rise {
   from {
-    opacity: 0;
+    opacity: var(--rise-from, 0);
     transform: translateY(var(--rise-shift, 10px));
     filter: blur(var(--rise-blur, 0px));
   }
